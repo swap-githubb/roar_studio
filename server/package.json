@@ -1,0 +1,16 @@
+{
+  "name": "roar-digital-server",
+  "version": "1.0.0",
+  "description": "Backend server for Roar Digital Co. website",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.0",
+    "nodemailer": "^9.0.1"
+  }
+}

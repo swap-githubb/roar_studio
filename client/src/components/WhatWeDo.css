@@ -1,0 +1,142 @@
+/* ==============================
+   WhatWeDo Section
+   ============================== */
+
+.whatwedo-section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.whatwedo-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding: 0 1.5rem;
+}
+
+.whatwedo-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.whatwedo-header .section-subtitle {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-metallic-silver);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---- Grid ---- */
+.whatwedo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---- Card ---- */
+.whatwedo-card {
+  background: var(--gradient-card);
+  border: 1px solid rgba(200, 149, 108, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.whatwedo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--gradient-cyan-glow);
+  transition: width 0.4s ease;
+}
+
+.whatwedo-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.whatwedo-card:hover::before {
+  width: 100%;
+}
+
+/* ---- Icon ---- */
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(0, 212, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-icon svg {
+  color: var(--color-electric-cyan);
+  width: 28px;
+  height: 28px;
+}
+
+.whatwedo-card:hover .card-icon {
+  background: rgba(0, 212, 255, 0.18);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+/* ---- Text ---- */
+.card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.75rem;
+}
+
+.card-description {
+  color: var(--color-metallic-silver);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Arrow link ---- */
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  color: var(--color-electric-cyan);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.whatwedo-card:hover .card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .whatwedo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatwedo-card {
+    padding: 2rem;
+  }
+}

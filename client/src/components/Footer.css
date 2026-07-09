@@ -1,0 +1,220 @@
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+  background: var(--color-dark-surface);
+  position: relative;
+  padding-top: 3px; /* space for gradient border */
+}
+
+/* Top gradient border */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-rose-gold), var(--color-electric-cyan));
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ---- Grid ---- */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+/* Brand column */
+
+.footer-brand .footer-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.footer-brand .logo-roar {
+  /* gradient-text utility handles the gradient */
+}
+
+.footer-brand .logo-digital {
+  color: var(--color-metallic-silver);
+}
+
+.footer-brand > p {
+  color: var(--color-metallic-silver);
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 174, 187, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-metallic-silver);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  border-color: var(--color-electric-cyan);
+  color: var(--color-electric-cyan);
+  transform: translateY(-2px);
+}
+
+/* Generic columns */
+
+.footer-col h4 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: var(--color-rose-gold);
+  border-radius: 2px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+  color: var(--color-metallic-silver);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--color-rose-gold);
+}
+
+/* Contact list with icons */
+
+.footer-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-metallic-silver);
+}
+
+.footer-contact-list li svg {
+  color: var(--color-rose-gold);
+  flex-shrink: 0;
+}
+
+.footer-contact-list li span {
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Bottom bar ---- */
+
+.footer-bottom {
+  border-top: 1px solid rgba(168, 174, 187, 0.1);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  color: var(--color-metallic-silver);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.back-to-top {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(200, 149, 108, 0.1);
+  border: 1px solid rgba(200, 149, 108, 0.2);
+  color: var(--color-rose-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: rgba(200, 149, 108, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(200, 149, 108, 0.15);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-container {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+  }
+}

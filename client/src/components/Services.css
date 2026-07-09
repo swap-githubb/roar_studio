@@ -1,0 +1,158 @@
+/* ==============================
+   Services Section (Full Page)
+   ============================== */
+
+.services-section {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding: 0 1.5rem;
+}
+
+.services-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.services-header .section-subtitle {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-metallic-silver);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---- Grid ---- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Center the last (7th) card on a 3-col grid */
+.services-grid .service-card:last-child {
+  grid-column: 2 / 3;
+}
+
+/* ---- Card ---- */
+.service-card {
+  background: var(--gradient-card);
+  border: 1px solid rgba(168, 174, 187, 0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Top-edge gradient line */
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Alternate gradient line colours */
+.service-card:nth-child(odd)::after {
+  background: var(--gradient-cyan-glow);
+}
+
+.service-card:nth-child(even)::after {
+  background: var(--gradient-rose-gold);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.service-card:hover::after {
+  width: 100%;
+}
+
+/* ---- Icon ---- */
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Alternate icon background colours */
+.service-card:nth-child(odd) .service-icon {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.service-card:nth-child(odd) .service-icon svg {
+  color: var(--color-electric-cyan);
+}
+
+.service-card:nth-child(even) .service-icon {
+  background: rgba(200, 149, 108, 0.1);
+}
+
+.service-card:nth-child(even) .service-icon svg {
+  color: var(--color-rose-gold);
+}
+
+.service-card:hover .service-icon {
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.12);
+}
+
+/* ---- Text ---- */
+.service-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.75rem;
+}
+
+.service-desc {
+  color: var(--color-metallic-silver);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid .service-card:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 1.75rem;
+  }
+}

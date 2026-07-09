@@ -1,0 +1,119 @@
+/* ==============================
+   Why Choose Us Section
+   ============================== */
+
+.whychoose-section {
+  padding: 6rem 0;
+  position: relative;
+  background: linear-gradient(180deg, transparent, rgba(27, 42, 74, 0.15), transparent);
+}
+
+.whychoose-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding: 0 1.5rem;
+}
+
+.whychoose-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+/* ---- Grid ---- */
+.whychoose-grid {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+
+/* ---- Item ---- */
+.whychoose-item {
+  text-align: center;
+  flex: 1;
+  min-width: 250px;
+  max-width: 350px;
+  padding: 2rem;
+}
+
+/* ---- Icon ---- */
+.whychoose-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(200, 149, 108, 0.1);
+  border: 2px solid rgba(200, 149, 108, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.whychoose-icon svg {
+  color: var(--color-rose-gold);
+  width: 36px;
+  height: 36px;
+}
+
+.whychoose-item:hover .whychoose-icon {
+  transform: scale(1.08);
+  background: rgba(200, 149, 108, 0.18);
+  box-shadow: 0 0 30px rgba(200, 149, 108, 0.2);
+}
+
+/* ---- Number ---- */
+.whychoose-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: var(--gradient-rose-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+/* ---- Text ---- */
+.whychoose-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.75rem;
+}
+
+.whychoose-text {
+  color: var(--color-metallic-silver);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---- CTA ---- */
+.whychoose-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .whychoose-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .whychoose-item {
+    max-width: 100%;
+  }
+
+  .whychoose-number {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,171 @@
+/* ===========================
+   CLIENTS — Infinite Marquee
+   =========================== */
+
+.clients-section {
+  background: var(--color-charcoal-bg);
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(200, 149, 108, 0.05);
+  border-bottom: 1px solid rgba(200, 149, 108, 0.05);
+}
+
+.clients-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.clients-label {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-electric-cyan);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* Marquee Container */
+.clients-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 1rem 0;
+}
+
+/* Fade edges for the marquee */
+.clients-marquee-container::before,
+.clients-marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.clients-marquee-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-charcoal-bg), transparent);
+}
+
+.clients-marquee-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-charcoal-bg), transparent);
+}
+
+/* The scrolling track */
+.clients-marquee {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: scrollMarquee 20s linear infinite;
+}
+
+/* Pause on hover */
+.clients-marquee-container:hover .clients-marquee {
+  animation-play-state: paused;
+}
+
+/* Client Card */
+.client-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2.5rem;
+  background: var(--color-dark-surface);
+  border: 1px solid rgba(168, 174, 187, 0.1);
+  border-radius: var(--radius-lg);
+  min-width: 280px;
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.client-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-cyan-glow);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.client-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: var(--shadow-cyan-glow);
+  background: rgba(27, 42, 74, 0.4);
+}
+
+.client-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Logo Wrapper */
+.client-logo-wrapper {
+  height: 80px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.client-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(0.8) contrast(1.2);
+  transition: var(--transition-slow);
+}
+
+.client-card:hover .client-logo {
+  filter: grayscale(0%) brightness(1) contrast(1);
+  transform: scale(1.05);
+}
+
+.client-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  color: var(--color-white);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Animation */
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Translating by exactly half the width since we duplicated the items */
+    transform: translateX(calc(-50% - 1.5rem)); 
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .client-card {
+    min-width: 220px;
+    padding: 1.5rem;
+  }
+  
+  .client-logo-wrapper {
+    height: 60px;
+  }
+  
+  .clients-marquee-container::before,
+  .clients-marquee-container::after {
+    width: 50px;
+  }
+}
